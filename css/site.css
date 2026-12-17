@@ -24,6 +24,9 @@ nav {
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
+/* Menu links jump to these sections; leave room for the sticky nav above. */
+section[id] { scroll-margin-top: 5rem; }
+
 nav .container {
   max-width: 1200px;
   margin: 0 auto;

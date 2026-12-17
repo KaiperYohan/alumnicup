@@ -228,7 +228,7 @@ function buildStandingsBlock(data) {
       <h2 id="cup-race-title">${both(`${data.year} Cup Race`, `${data.year} 종합 순위`)}</h2>
       <p class="cup-race-status">${statusLine(data)}</p>
     </div>${renderStandingsTable(data)}
-    <a class="cup-race-link" href="results/${data.year}.html">${both('Full results &amp; photos →', '전체 결과 및 사진 보기 →')}</a>
+    <a class="cup-race-link" href="results/${data.year}">${both('Full results &amp; photos →', '전체 결과 및 사진 보기 →')}</a>
   </section>
 `;
 }
@@ -248,7 +248,7 @@ function buildChampionsBlock(years) {
       ? both(`${esc(lead.short_en)} leads after ${sum.completed} of ${data.events.length}`, `${esc(lead.short_ko)} 선두 (${data.events.length}개 중 ${sum.completed}개 종료)`)
       : '';
     h += `
-        <a class="champ-card${sum.final ? ' final' : ''}" href="results/${data.year}.html" style="--c: ${esc(lead.color || '#00274c')}">
+        <a class="champ-card${sum.final ? ' final' : ''}" href="results/${data.year}" style="--c: ${esc(lead.color || '#00274c')}">
           <span class="champ-year">${data.year}</span>
           ${data.edition_en ? both(esc(data.edition_en), esc(data.edition_ko), 'span', 'champ-edition') : ''}
           ${headline}
@@ -377,7 +377,7 @@ function chrome(page, up = '../') {
   const grab = (a, b) => page.slice(page.indexOf(a), page.indexOf(b) + b.length);
   const fix = s => s
     .replace(/href="#/g, `href="${up || './'}#`)
-    .replace(/href="(apply|admin|about)\.html/g, `href="${up}$1.html`);
+    .replace(/href="(apply|admin|about)\b/g, `href="${up}$1`);
   return {
     nav: fix(grab('<nav>', '</nav>')),
     footer: fix(grab('<footer>', '</footer>')),
@@ -409,7 +409,7 @@ function buildYearPage(data, years, page) {
       ? [`${names.size} alumni took part.`, `${names.size}명의 동문이 참가했습니다.`]
       : [`${names.size} alumni have taken part so far.`, `지금까지 ${names.size}명의 동문이 참가했습니다.`];
   }
-  const tabs = years.map(y => `<a href="${y.year}.html"${y.year === data.year ? ' aria-current="page"' : ''}>${y.year}</a>`).join('');
+  const tabs = years.map(y => `<a href="${y.year}"${y.year === data.year ? ' aria-current="page"' : ''}>${y.year}</a>`).join('');
   const jump = data.events.map(e => `<a href="#${e.sport}">${both(SPORT[e.sport][0], SPORT[e.sport][1])}</a>`).join('')
     + ((data.photos || []).some(g => (g.items || []).length) ? `<a href="#photos">${both('Photos', '사진')}</a>` : '');
 
